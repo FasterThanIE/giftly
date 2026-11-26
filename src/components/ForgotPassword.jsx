@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { forgotPassword } from "../api/auth.js";
+import { forgotPassword, errorMessage } from "../api/auth.js";
 
 function ForgotPassword() {
     const [email, setEmail] = useState("");
@@ -29,7 +29,7 @@ function ForgotPassword() {
             if (ok) {
                 setMessage(data.message);
             } else{
-                setError(data.error || "Something went wrong.");
+                setError(errorMessage(data) || "Something went wrong.");
             }
 
         } catch  {

@@ -1,10 +1,10 @@
 import {useState} from "react";
 import {Link, useLocation, useNavigate} from "react-router-dom";
-import {loginUser, registerUser} from "../api/auth";
+import { loginUser, registerUser, errorMessage } from "../api/auth";
 
 function AuthPage() {
 
-    const [theme, setTheme] = useState("light");
+    const [theme, setTheme] = useState(document.documentElement.dataset.theme || "light");
     const [showPass, setShowPass] = useState(false);
     const [loginEmail, setLoginEmail] = useState("");
     const [loginPass, setLoginPass] = useState("");
@@ -52,7 +52,7 @@ function AuthPage() {
             const {ok, data} = await loginUser(loginEmail, loginPass);
 
             if (!ok) {
-                setLoginError(data.error || "Login failed");
+                setLoginError(errorMessage(data) || "Login failed");
                 return;
             }
 
@@ -102,7 +102,7 @@ function AuthPage() {
             }
 
             if (!registerOk) {
-                setSignupError(registerData.error || "Signup failed");
+                setSignupError(errorMessage(registerData) || "Signup failed");
                 return;
             }
 

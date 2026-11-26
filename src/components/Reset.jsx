@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {Link, useSearchParams} from "react-router-dom";
-import {resetPassword} from "../api/auth.js";
+import {resetPassword, errorMessage} from "../api/auth.js";
 
 
 function Reset() {
@@ -56,7 +56,7 @@ function Reset() {
             if (ok) {
                 setMessage("Password updated. You can now log in");
             } else {
-                setError(data.error || "Something went wrong.")
+                setError(errorMessage(data) || "Something went wrong.");
             }
 
 

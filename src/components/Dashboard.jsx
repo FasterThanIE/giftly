@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getMe, logoutUser } from "../api/auth.js";
+import { getMe, logoutUser, errorMessage } from "../api/auth.js";
 import { getToken, clearToken } from "../utils/token.js";
 
 function Dashboard() {
@@ -24,7 +24,7 @@ function Dashboard() {
                 if (ok) {
                     setUser(data.user);
                 } else {
-                    setError(data.error || "Something went wrong.");
+                    setError(errorMessage(data) || "Something went wrong.");
                 }
             } catch {
                 setError("Could not load your profile. Please try again.");
